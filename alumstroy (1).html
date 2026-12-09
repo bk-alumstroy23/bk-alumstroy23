@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БК АлюмСтрой — остекление под ключ по Краснодарскому краю</title>
+<meta name="description" content="Остекление балконов, лоджий, террас и фасадов. Подъемно-сдвижные конструкции, алюминиевые системы. Работаем по всему Краснодарскому краю.">
+<style>
+  :root{
+    --dark:#0e2a47;
+    --accent:#f5a623;
+    --accent2:#ffb84d;
+    --glass:rgba(255,255,255,.14);
+    --glass-border:rgba(255,255,255,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#1c2b3a;background:#f4f7fb;line-height:1.6}
+
+  /* ===== Шапка ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(14,42,71,.92);backdrop-filter:blur(8px);
+    color:#fff;padding:12px 5%;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  }
+  .logo{font-size:1.25rem;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .header-phones{display:flex;gap:18px;flex-wrap:wrap}
+  .header-phones a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+  .header-phones a:hover{color:var(--accent2)}
+
+  /* ===== Первый экран ===== */
+  .hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    padding:140px 8% 80px;
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#0e2a47 0%,#1b4a72 45%,#3a7ca5 75%,#7db4d8 100%);
+  }
+  /* стеклянные панели фасада */
+  .hero .panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+  .hero .panels div{
+    border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 40%,rgba(255,255,255,.14) 60%,rgba(255,255,255,.03) 100%);
+  }
+  .hero .panels div:nth-child(5n){background:linear-gradient(115deg,rgba(245,166,35,.18),rgba(255,184,77,.06))}
+  .hero h1{color:#fff;font-size:clamp(1.8rem,4.5vw,3.2rem);max-width:760px;position:relative;z-index:2;line-height:1.25}
+  .hero p.sub{color:#dceaff;font-size:1.15rem;margin:18px 0 30px;max-width:640px;position:relative;z-index:2}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:40px;text-decoration:none;
+    font-weight:700;font-size:1rem;transition:.25s;
+  }
+  .btn-accent{background:var(--accent);color:#0e2a47}
+  .btn-accent:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.6);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* ===== Секции ===== */
+  section{padding:80px 8%}
+  .section-title{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--dark);margin-bottom:14px;position:relative}
+  .section-title::after{content:'';display:block;width:64px;height:4px;background:var(--accent);border-radius:2px;margin-top:10px}
+  .section-sub{color:#5a6b7d;margin-bottom:40px;max-width:700px}
+
+  /* Услуги */
+  .services{background:#fff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{
+    background:#f8fafc;border:1px solid #e3ebf3;border-radius:14px;padding:26px;
+    transition:.25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(14,42,71,.12)}
+  .card .icon{font-size:2rem;margin-bottom:12px}
+  .card h3{color:var(--dark);margin-bottom:10px;font-size:1.1rem}
+  .card p{font-size:.95rem;color:#54677a}
+  .card .price{margin-top:14px;font-weight:800;color:var(--dark);font-size:1.05rem}
+  .card .price small{font-weight:400;color:#8494a5}
+
+  /* ===== Секция 1: подъёмно-сдвижная конструкция (анимация на скролле) ===== */
+  .lids{background:#dfeaf3;overflow:hidden}
+  .lids-stage{
+    position:relative;height:420px;border-radius:18px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(14,42,71,.25);margin-top:30px;
+  }
+  .lids-view{ /* вид "за окном", открывается при прокрутке */
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,#8ec9ec 0%,#bfe0f2 45%,#dfeef5 60%,#7fb08a 60%,#5c8f63 100%);
+  }
+  .lids-view .sun{position:absolute;top:14%;left:62%;width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,#fff6d8 0%,#ffd76e 55%,rgba(255,215,110,0) 75%);}
+  .lids-view .sea{position:absolute;left:0;right:0;top:52%;height:10%;
+    background:linear-gradient(180deg,#3f8fb5,#5fb3cf);}
+  .lids-panel{
+    position:absolute;top:0;bottom:0;width:52%;
+    background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(220,238,248,.35) 45%,rgba(255,255,255,.5) 100%);
+    border:6px solid #35506b;border-radius:6px;
+    transition:none;will-change:transform;
+    box-shadow:inset 0 0 40px rgba(255,255,255,.5);
+  }
+  .lids-panel.left{left:0;transform-origin:left}
+  .lids-panel.right{right:0;transform-origin:right}
+  .lids-hint{
+    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+    background:rgba(14,42,71,.75);color:#fff;padding:8px 22px;border-radius:30px;
+    font-size:.85rem;white-space:nowrap;
+  }
+  .lids-caption{margin-top:18px;color:#3d5570;font-size:.95rem;max-width:700px}
+
+  /* ===== Секция 2: фасадное остекление ===== */
+  .facade{background:var(--dark);color:#fff;overflow:hidden}
+  .facade .section-title{color:#fff}
+  .facade .section-sub{color:#b9cfe3}
+  .facade-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:10px;
+    margin-top:30px;border-radius:16px;overflow:hidden;
+  }
+  .glass-cell{
+    position:relative;border:2px solid rgba(255,255,255,.28);border-radius:6px;
+    background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%,rgba(127,180,216,.22));
+    overflow:hidden;
+  }
+  .glass-cell.tall{grid-row:span 2}
+  .glass-cell::after{ /* блик, пробегающий по стеклу при появлении */
+    content:'';position:absolute;top:-60%;left:-80%;width:55%;height:220%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:rotate(12deg) translateX(-120%);
+    transition:transform 1.4s ease;
+  }
+  .glass-cell.shine::after{transform:rotate(12deg) translateX(320%)}
+  .facade-note{margin-top:20px;color:#b9cfe3;font-size:.95rem;max-width:720px}
+
+  /* Почему мы / этапы */
+  .why{background:#fff}
+  .steps{background:#f4f7fb}
+  .steps ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .steps li{counter-increment:s;background:#fff;border:1px solid #e3ebf3;border-radius:12px;padding:22px}
+  .steps li::before{content:counter(s);display:inline-flex;width:38px;height:38px;border-radius:50%;
+    background:var(--accent);color:#0e2a47;font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
+  .steps li b{display:block;color:var(--dark);margin-bottom:6px}
+
+  /* Контакты */
+  .contacts{background:var(--dark);color:#fff;text-align:center}
+  .contacts .phones-big{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin:20px 0 8px}
+  .contacts .phones-big a{color:#fff;text-decoration:none}
+  .contacts .phones-big a:hover{color:var(--accent2)}
+  .messengers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .msgr{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:40px;
+    font-weight:700;text-decoration:none;color:#fff;font-size:1rem;transition:.25s;
+  }
+  .msgr:hover{transform:translateY(-3px);filter:brightness(1.1)}
+  .msgr .dot{width:12px;height:12px;border-radius:50%}
+  .msgr-wa{background:#25a34a}
+  .msgr-tg{background:#2a9fd6}
+  .msgr-max{background:#8450f0}
+  .region{margin-top:26px;color:#b9cfe3;font-size:.95rem}
+
+  footer{background:#081c31;color:#8ba4bd;text-align:center;padding:22px;font-size:.85rem}
+
+  /* появление блоков при скролле */
+  .reveal{opacity:0;transform:translateY(34px);transition:.7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:700px){
+    .facade-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}
+    .lids-stage{height:300px}
+    section{padding:60px 6%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">БК <span>АлюмСтрой</span></div>
+  <div class="header-phones">
+    <a href="tel:+79014488844">+7 (901) 448-88-44</a>
+    <a href="tel:+79340002800">+7 (934) 000-28-00</a>
+  </div>
+</header>
+
+<!-- Первый экран -->
+<div class="hero">
+  <div class="panels">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+  <h1>Остекление под ключ по всему Краснодарскому краю</h1>
+  <p class="sub">Балконы, лоджии, террасы, панорамные подъёмно-сдвижные системы и фасадное остекление. Замер бесплатно, смета в день замера, монтаж по договору с гарантией.</p>
+  <div class="cta">
+    <a class="btn btn-accent" href="tel:+79014488844">Позвонить сейчас</a>
+    <a class="btn btn-ghost" href="#contacts">Написать в мессенджер</a>
+  </div>
+</div>
+
+<!-- Услуги -->
+<section class="services">
+  <h2 class="section-title reveal">Наши услуги</h2>
+  <p class="section-sub reveal">Полный цикл: замер, изготовление, монтаж и сервис. Сами поставляем фурнитуру — без наценок посредников.</p>
+  <div class="cards">
+    <div class="card reveal"><div class="icon">🪟</div><h3>Холодное остекление</h3><p>Алюминиевые системы для балконов и лоджий. Лёгкие, недорогие, монтаж за один день.</p><div class="price">от 5 000 ₽/м² <small>· по запросу</small></div></div>
+    <div class="card reveal"><div class="icon">🏠</div><h3>Тёплое остекление</h3><p>Тёплый алюминиевый профиль со стеклопакетами. Тишина, тепло и защита от шума дождей.</p><div class="price">от 9 000 ₽/м² <small>· по запросу</small></div></div>
+    <div class="card reveal"><div class="icon">🌤️</div><h3>Террасы и веранды</h3><p>Остекление террас кафе, гостевых домов и апартаментов. Работаем с объектами любого объёма.</p><div class="price">цена по запросу</div></div>
+    <div class="card reveal"><div class="icon">⚙️</div><h3>Фурнитура и комплектующие</h3><p>Продажа алюминиевой фурнитуры и комплектующих — от одного комплекта, без посредников.</p><div class="price">цена по запросу</div></div>
+    <div class="card reveal"><div class="icon">🚪</div><h3>Подъёмно-сдвижные конструкции</h3><p>Панорамные lift-and-slide двери и окна: лёгкое движение одной руки, максимум света и вида.</p><div class="price">цена по запросу</div></div>
+    <div class="card reveal"><div class="icon">🏢</div><h3>Фасадное остекление</h3><p>Витражи, панорамы и входные группы для частных домов и коммерческих зданий.</p><div class="price">цена по запросу</div></div>
+  </div>
+</section>
+
+<!-- Подъёмно-сдвижная конструкция: открывается при прокрутке -->
+<section class="lids">
+  <h2 class="section-title reveal">Подъёмно-сдвижные конструкции — смотрите, как они работают</h2>
+  <p class="section-sub reveal">Прокрутите страницу вниз — панели разъедутся точно так же, как в жизни. Одна лёгкая попытка руки — и вся стена открывается, соединяя комнату с террасой.</p>
+  <div class="lids-stage" id="lidsStage">
+    <div class="lids-view">
+      <div class="sun"></div>
+      <div class="sea"></div>
+    </div>
+    <div class="lids-panel left" id="panelLeft"></div>
+    <div class="lids-panel right" id="panelRight"></div>
+    <div class="lids-hint" id="lidsHint">⬇ Листайте — конструкция откроется</div>
+  </div>
+  <p class="lids-caption reveal">Lift-and-slide системы ставят на террасы, веранды и панорамные выходы в сад. Створка поднимается, сдвигается вдоль рамы и фиксируется — без усилий и без порога-ступеньки.</p>
+</section>
+
+<!-- Фасадное остекление -->
+<section class="facade">
+  <h2 class="section-title reveal">Фасадное остекление</h2>
+  <p class="section-sub reveal">Витражные панорамы и входные группы: здание дышит светом. Прокрутите ниже — и блики пройдут по стеклу, как по настоящему фасаду.</p>
+  <div class="facade-grid" id="facadeGrid">
+    <div class="glass-cell tall"></div><div class="glass-cell"></div><div class="glass-cell tall"></div><div class="glass-cell"></div>
+    <div class="glass-cell"></div><div class="glass-cell"></div><div class="glass-cell"></div><div class="glass-cell"></div>
+    <div class="glass-cell"></div><div class="glass-cell"></div><div class="glass-cell"></div><div class="glass-cell"></div>
+  </div>
+  <p class="facade-note reveal">Работаем с частными домами, апартаментами, кафе и гостевыми комплексами по всему Краснодарскому краю: Краснодар, Сочи, Адлер, Новороссийск, Анапа, Геленджик, Туапсе.</p>
+</section>
+
+<!-- Почему мы -->
+<section class="why">
+  <h2 class="section-title reveal">Почему выбирают нас</h2>
+  <p class="section-sub reveal">БК АлюмСтрой — официально работающее ИП. Договор, гарантия на монтаж, честная смета без скрытых доплат.</p>
+  <div class="cards">
+    <div class="card reveal"><div class="icon">📏</div><h3>Замер бесплатно</h3><p>Приезжаем, замеряем и считаем смету прямо в день замера.</p></div>
+    <div class="card reveal"><div class="icon">📄</div><h3>Договор и гарантия</h3><p>Официальный договор и гарантия на монтажные работы.</p></div>
+    <div class="card reveal"><div class="icon">⚡</div><h3>Монтаж за день</h3><p>Стандартное остекление балкона устанавливаем за один выезд.</p></div>
+    <div class="card reveal"><div class="icon">💰</div><h3>Свои материалы</h3><p>Сами поставляем профиль и фурнитуру — цены без посреднических наценок.</p></div>
+  </div>
+</section>
+
+<!-- Этапы -->
+<section class="steps">
+  <h2 class="section-title reveal">Как мы работаем</h2>
+  <p class="section-sub reveal">Пять понятных шагов — от звонка до сдачи объекта.</p>
+  <ol>
+    <li><b>Заявка</b>Позвоните или напишите в мессенджер — ответим в течение 10 минут.</li>
+    <li><b>Замер и смета</b>Бесплатный замер и точная смета в день обращения.</li>
+    <li><b>Договор</b>Фиксируем цену, сроки и гарантию на бумаге.</li>
+    <li><b>Монтаж</b>Аккуратно, с уборкой после работ. Стандартный объект — один день.</li>
+    <li><b>Сдача</b>Показываем, проверяем вместе, подписываем акт.</li>
+  </ol>
+</section>
+
+<!-- Контакты -->
+<section class="contacts" id="contacts">
+  <h2 class="section-title reveal" style="color:#fff">Свяжитесь с нами</h2>
+  <p class="reveal">Ответим в течение 10 минут в любое время работы. Работаем по всему Краснодарскому краю: Краснодар, Сочи, Адлер, Новороссийск, Анапа, Геленджик, Туапсе.</p>
+  <div class="phones-big reveal">
+    <a href="tel:+79014488844">+7 (901) 448-88-44</a> &nbsp;·&nbsp;
+    <a href="tel:+79340002800">+7 (934) 000-28-00</a>
+  </div>
+  <div class="messengers reveal">
+    <a class="msgr msgr-wa" href="https://wa.me/79014488844" target="_blank"><span class="dot"></span>WhatsApp</a>
+    <a class="msgr msgr-tg" href="https://t.me/USERNAME" target="_blank"><span class="dot"></span>Telegram</a>
+    <a class="msgr msgr-max" href="https://max.ru/MAXUSERNAME" target="_blank"><span class="dot"></span>MAX</a>
+  </div>
+  <p class="region reveal">БК АлюмСтрой · остекление под ключ · ИП · работаем по всему Краснодарскому краю</p>
+</section>
+
+<footer>© БК АлюмСтрой. Остекление балконов, террас и фасадов по Краснодарскому краю.</footer>
+
+<script>
+// Появление блоков при скролле
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Блики на фасадных стёклах при появлении секции
+const fio = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const cells=document.querySelectorAll('.glass-cell');
+      cells.forEach((c,i)=>setTimeout(()=>c.classList.add('shine'), i*160));
+      fio.disconnect();
+    }
+  });
+},{threshold:.3});
+fio.observe(document.getElementById('facadeGrid'));
+
+// Подъёмно-сдвижные панели: степень открытия зависит от прокрутки
+const stage=document.getElementById('lidsStage');
+const pL=document.getElementById('panelLeft');
+const pR=document.getElementById('panelRight');
+const hint=document.getElementById('lidsHint');
+
+function updateLids(){
+  const r=stage.getBoundingClientRect();
+  const vh=window.innerHeight;
+  // 0 — секция только появляется снизу, 1 — проскроллена до середины экрана
+  let progress=(vh - r.top)/(vh + r.height*0.4);
+  progress=Math.min(1,Math.max(0,progress));
+  const open=Math.min(1,progress/0.55); // полностью открыто к 55% прогресса
+  const shift=open*46; // проценты ширины
+  pL.style.transform=`translateX(-${shift}%)`;
+  pR.style.transform=`translateX(${shift}%)`;
+  if(open>0.9) hint.style.opacity=0; else hint.style.opacity=1;
+}
+window.addEventListener('scroll',updateLids,{passive:true});
+window.addEventListener('resize',updateLids);
+updateLids();
+</script>
+</body>
+</html>
